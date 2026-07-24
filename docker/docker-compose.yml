@@ -1,0 +1,24 @@
+version: '3.8'
+services:
+  one-api:
+    image: justsong/one-api:latest
+    container_name: one-api
+    restart: always
+    ports:
+      - "3001:3000"
+    volumes:
+      - ./data/one-api:/data
+    environment:
+      - TZ=Asia/Shanghai
+
+  webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    restart: always
+    ports:
+      - "3000:8080"
+    network_mode: host
+    environment:
+      - OPENAI_API_BASE_URL=http://localhost:8001/v1
+    volumes:
+      - ./data/webui:/app/backend/data

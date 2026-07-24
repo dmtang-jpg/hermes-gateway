@@ -1,0 +1,13 @@
+[Unit]
+Description=Hermes Gateway
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/agent_gateway
+ExecStart=%h/agent_gateway/.venv/bin/python3 %h/agent_gateway/main.py 8000
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

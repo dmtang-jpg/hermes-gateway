@@ -1,0 +1,13 @@
+[Unit]
+Description=Agent Adapter
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/agent_adapters
+ExecStart=%h/agent_adapters/.venv/bin/python3 %h/agent_adapters/main.py 8001
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target
